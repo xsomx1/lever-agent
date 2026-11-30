@@ -207,6 +207,19 @@ Decided 2026-11-12, see [ADR-0006](adr/0006-openai-gpt-6-1-terra.md). Branch
 
 ---
 
+# Epic 7 — Default screening model → `gpt-6.2-sol`
+
+Decided 2026-11-24, recorded as an amendment to [ADR-0006](adr/0006-openai-gpt-6-1-terra.md).
+Branch `feature/gpt-6-2-sol`. Same provider and API; only the default model changes.
+
+| Task | Description | Done when |
+|---|---|---|
+| **T7.1** | `screening.py::MODEL` → `gpt-6.2-sol`; docstring and `--model` help | ✅ **Done 2026-11-24.** `gpt-6.2-sol` listed by `GET /v1/models` for the corporate key; `openai` 3.49.0 unchanged; `uv run pytest` 58/58 |
+| **T7.2** | Live check: `golden_eval.py` + real candidates scored by `terra` and `sol` side by side (nothing written to Lever or disk) | ✅ **Done 2026-11-24.** Golden set 3/3 in band. 6 real IAM (Serbia) candidates: 5/6 same band, `sol` ~0.4 higher on average; one moved `no` 4.0 → `maybe` 5.1 |
+| **T7.3** | ADR-0006 amendment; README, CONTEXT §4, SETUP | ✅ **Done 2026-11-24** |
+
+---
+
 # Roadmap
 
 ```

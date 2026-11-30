@@ -230,8 +230,8 @@ validated instance in `response.output_parsed`. A refusal arrives as a `refusal`
 item inside a `message` output item, not as a parsed verdict — check for it first.
 `output_parsed` is `None` when the response is `incomplete` (e.g. `max_output_tokens` hit).
 
-**Model: `gpt-6.1-terra`** ($1 / $5 per MTok), escalation via `--model gpt-6.1-sol` ($2 / $10)
-or `gpt-6-astra` ($10 / $50). Reasons by default; `max_output_tokens` caps reasoning plus
+**Model: `gpt-6.2-sol`** ($2 / $10 per MTok; default since 2026-11-24, was `gpt-6.1-terra`
+at $1 / $5 — see ADR-0006's amendment). Any other model via `--model`. Reasons by default; `max_output_tokens` caps reasoning plus
 the verdict, so it needs headroom.
 
 **`store=False` on every call.** The Responses API stores responses unless told not to;

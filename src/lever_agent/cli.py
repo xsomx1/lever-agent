@@ -215,7 +215,7 @@ def screen(
         None, "--detail", help="Opportunity ID to show the full per-criterion breakdown for"
     ),
     model: str = typer.Option(
-        SCREENING_MODEL, "--model", help="OpenAI model to screen with (default: gpt-6.1-terra, a deliberate cost choice — ADR-0006)"
+        SCREENING_MODEL, "--model", help="OpenAI model to screen with (default: gpt-6.2-sol — ADR-0006 amendment)"
     ),
     post_notes: bool = typer.Option(
         False, "--post-notes", help="Write a note + the 'screened' tag to Lever for each candidate screened (T3.1/T3.2)"

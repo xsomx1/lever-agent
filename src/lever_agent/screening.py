@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict
 from lever_agent.lever_client import LeverClient
 from lever_agent.rubric import Rubric
 
-MODEL = "gpt-6.1-terra"  # deliberate cost decision 2026-11-12, see ADR-0006
+MODEL = "gpt-6.2-sol"  # default since 2026-11-24, see ADR-0006 amendment
 SCORE_MAX = 10
 DEFAULT_MAX_OUTPUT_TOKENS = 8000  # caps reasoning + verdict together
 
@@ -142,8 +142,7 @@ def score_resume(
     `resume_pdf_bytes` and its base64 form exist only as local variables in
     this call — never persisted (T2.6), and `store=False` keeps OpenAI from
     retaining the response either (ADR-0004, ADR-0006). `model` defaults to
-    gpt-6.1-terra (a deliberate cost decision, see ADR-0006) but can be
-    overridden per call, e.g. to escalate a borderline cohort to gpt-6.1-sol.
+    gpt-6.2-sol (see ADR-0006 amendment) and can be overridden per call.
     """
     b64 = base64.b64encode(resume_pdf_bytes).decode("ascii")  # no newlines
 

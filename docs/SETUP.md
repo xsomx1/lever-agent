@@ -11,7 +11,7 @@ waiting for downloads.
 - **Read access to the private repo** [xsomx1/lever-agent](https://github.com/xsomx1/lever-agent).
 - **A Lever API key** with the scopes listed in the [README](../README.md#access).
 - **An OpenAI API key** from the Xsolla corporate OpenAI organization, with access to
-  `gpt-6.1-terra` ([ADR-0006](adr/0006-openai-gpt-6-1-terra.md)).
+  `gpt-6.2-sol` ([ADR-0006](adr/0006-openai-gpt-6-1-terra.md)).
 
 You don't need to install Python yourself: `uv` downloads Python 3.13, the version pinned in
 `.python-version`.

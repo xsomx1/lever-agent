@@ -11,8 +11,8 @@ Epic 0 (bootstrap), Epic 1 (digest), Epic 2 (screening), and Epic 3 (writing bac
 `uv run lever digest` flags stale candidates and unhealthy postings and shows day-over-day
 movement; a `launchd` schedule (Mon–Fri 11:00 MSK) ships in `scripts/` but is not loaded by default (see [docs/SETUP.md](docs/SETUP.md)). `uv run lever screen
 <posting_id>` scores a candidate's resume against the posting's rubric with OpenAI
-(`gpt-6.1-terra` by default — a deliberate cost decision, see
-[ADR-0006](docs/adr/0006-openai-gpt-6-1-terra.md)) and, with `--post-notes`,
+(`gpt-6.2-sol` by default, see
+[ADR-0006](docs/adr/0006-openai-gpt-6-1-terra.md) and its 2026-11-24 amendment) and, with `--post-notes`,
 writes the score back to Lever as a note plus a `screened` tag. `lever advance` moves a
 candidate's stage with an interactive confirmation — live-verified with a real round-trip
 move (`New applicant` → `Recruiter Scheduling Interview` → `New applicant`). `lever audit`
@@ -43,7 +43,7 @@ branch: `feature/lever-automation-agent`
 | ~~[0003](docs/adr/0003-claude-opus-5-native-pdf.md)~~ | **Superseded by 0006.** Native PDF input and structured outputs — no text-extraction library. Default model amended 2026-08-18 to `claude-sonnet-5` (was Opus 5) as a deliberate cost decision |
 | [0004](docs/adr/0004-local-state-sqlite.md) | Local SQLite for state; no candidate PII persisted |
 | [0005](docs/adr/0005-postings-mine-includes-hiring-manager.md) | "My postings" also includes postings where I'm the hiring manager, not just owner/follower |
-| [0006](docs/adr/0006-openai-gpt-6-1-terra.md) | Screening runs on OpenAI `gpt-6.1-terra` via the Responses API (`store=False`); Anthropic removed |
+| [0006](docs/adr/0006-openai-gpt-6-1-terra.md) | Screening runs on OpenAI via the Responses API (`store=False`); Anthropic removed. Default model amended 2026-11-24 to `gpt-6.2-sol` (was `gpt-6.1-terra`) |
 
 ## What it will do
 

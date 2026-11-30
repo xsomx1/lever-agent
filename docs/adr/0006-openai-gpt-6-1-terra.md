@@ -2,6 +2,15 @@
 
 **Status:** accepted · **Date:** 2026-11-12 · **Supersedes:** [ADR-0003](0003-claude-opus-5-native-pdf.md)
 
+> **Amendment, 2026-11-24:** default model changed to `gpt-6.2-sol` ($2 / $10 per 1M
+> tokens, 2× `terra`; still well under a cent per candidate). Nikita's decision. Everything else in this
+> ADR — Responses API, native PDF `input_file`, `store=False`, Keychain key, no provider
+> layer — is unchanged and was re-verified live on `gpt-6.2-sol`. No named escalation model:
+> `--model` still overrides per cohort. Check before switching: golden set 3/3 in band;
+> 6 real IAM (Serbia) candidates scored by `terra` and `sol` side by side, nothing written
+> to Lever or disk — 5/6 same band, `sol` runs ~0.4 higher on the overall score, one
+> candidate moved `no` (4.0) → `maybe` (5.1). The decision text below is kept as it was.
+
 ## Context
 
 Screening (Epic 2) scores a resume PDF against a posting's rubric and gets back a
